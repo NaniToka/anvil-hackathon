@@ -1,0 +1,27 @@
+SUPPORT TICKET #4821
+────────────────────
+Customer  : Acme Corp (Enterprise Plan)
+Submitted : 2026-05-15 09:14 UTC
+Priority  : P1 — Production Down
+Component : Authentication Service
+
+Description:
+After upgrading our Python backend from 3.11 to 3.13, all API
+requests that go through our OAuth2 middleware are returning
+HTTP 500 with the following traceback:
+
+  File "auth/middleware.py", line 42, in verify_token
+    decoded = jwt.decode(token, key, algorithms=["RS256"])
+  TypeError: decode() got an unexpected keyword argument 'algorithms'
+
+This started immediately after the upgrade. Rolling back to
+Python 3.11 resolves the issue but we need to stay on 3.13 for
+performance reasons.
+
+Environment:
+  - Python 3.13.1
+  - PyJWT 1.7.1
+  - Flask 3.1.0
+  - Ubuntu 24.04 LTS
+
+Impact: 100 % of authenticated API traffic is failing.
